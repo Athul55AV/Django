@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="{% static 'styles0.css' %}">
+</head>
+<body>
+    <div class="login">
+        <form action="" method="POST">
+            <h1>Admin-login</h1>
+            {% csrf_token %}
+            {{form}}
+            {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{request.GET.next}}"/>
+            {% endif %}
+            <button type="submit" style="color: rgb(255, 255, 255);background-color: blueviolet;">submit</button>
+            <!-- <a href="register_a" style="color: rgb(226, 43, 55);">New to this Page ? Register Now</a> -->
+        </form>
+        
+    </div>
+</body>
+</html>

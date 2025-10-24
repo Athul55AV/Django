@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+    <link rel="stylesheet" href="{% static 'styles1.css' %}">
+</head>
+<body>
+    <form action="{% url 'admin_logout' %}" method="POST" style="display: flex; justify-content: flex-end;">
+        {% csrf_token %}
+        <button type="" style="background-color: rgb(70, 133, 62);size: 150px 150px;padding-top: 10px;padding-bottom: 10px;">logout</button>
+    </form>
+    <p><a href="{% url 'register_users' %}">register_user</a></p>
+    <table border="1" style="width: 100%;" >
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Staff</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.is_staff }}</td>
+            <td>
+                <a href="{% url 'edit_users' user.id %}">Edit</a> |
+                <a href="{% url 'reset_password' user.id %}">Reset Password</a>
+                <form action="{% url 'delete_users' user.id %}" method="POST">
+                    {% csrf_token %}
+                    <input type="submit" value="delete"/>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>       
+</body>
+</html>
